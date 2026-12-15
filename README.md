@@ -4,6 +4,8 @@ A cafe website with three pages: home, menu and booking. Plain HTML, CSS and Jav
 
 Live: https://mariam899776.github.io/cafe-website/
 
+![The live site](docs/screenshot.png)
+
 ## The problem
 
 A cafe takes table and room bookings by phone message, and the menu and prices live only in a photo. This site gives it a real menu page and a booking form that sends a complete request instead of a back and forth.
