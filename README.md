@@ -4,7 +4,7 @@ A cafe website with three pages: home, menu and booking. Plain HTML, CSS and Jav
 
 Live: https://mariam899776.github.io/cafe-website/
 
-![The live site](docs/screenshot.png)
+![The live site](docs/screenshot.jpg)
 
 ## The problem
 
