@@ -142,7 +142,8 @@ test('the public pages point at the API and the admin page keeps its secrets on 
   for (const page of ['index.html', 'menu.html', 'book.html']) {
     const html = await readFile(join(root, page), 'utf8')
     assert.equal(html.includes('data-api='), true, page + ' needs the API origin')
-    assert.equal(html.includes('__API_ORIGIN__'), true, page + ' should carry the API origin token until deploy')
+    assert.equal(/data-api="https:\/\/[a-z0-9.-]+\.vercel\.app"/.test(html), true, page + ' needs the deployed API origin')
+    assert.equal(html.includes('__API_ORIGIN__'), false, page + ' still has the deploy placeholder')
   }
   const admin = await readFile(join(root, 'admin.html'), 'utf8')
   assert.equal(/password\s*=\s*['"][^'"]+['"]/.test(admin), false)
