@@ -4,8 +4,10 @@ A cafe website with a real booking system: a menu page, table and room booking t
 writes to a database, and a password-protected owner page where bookings, prices, the
 menu and the opening hours are managed.
 
-Live: https://mariam899776.github.io/cafe-website/
-Owner page: `/admin.html` on the deployed site
+Live: https://cafe-website-murex.vercel.app
+Owner page: https://cafe-website-murex.vercel.app/admin.html
+
+The GitHub Pages copy of the same files keeps working: it reads the same API.
 
 ![The live site](docs/screenshot.jpg)
 
