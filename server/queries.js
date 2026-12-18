@@ -108,22 +108,31 @@ export function makeRef() {
 // The insert and the overlap check happen in one transaction behind an advisory lock,
 // so two people booking the same slot at the same moment cannot both win.
 export async function createBooking({ room, name, phone, date, start, hours, people, total }) {
-  const sql = db()
+  const client = await db().connect()
   const ref = makeRef()
-  const [, inserted] = await sql.transaction([
-    sql`SELECT pg_advisory_xact_lock(hashtext(${'booking:' + room.id + ':' + date}))`,
-    sql`INSERT INTO bookings (ref, room_id, customer_name, phone, date, start_time, hours, people, total, status)
-        SELECT ${ref}, ${room.id}, ${name}, ${phone}, ${date}::date, ${start}::time, ${hours}, ${people}, ${total}, 'pending'
-        WHERE NOT EXISTS (
-          SELECT 1 FROM bookings b
-          WHERE b.room_id = ${room.id} AND b.date = ${date}::date AND b.status <> 'cancelled'
-            AND b.start_time < (${start}::time + (${hours} || ' hours')::interval)
-            AND (b.start_time + (b.hours || ' hours')::interval) > ${start}::time
-        )
-        RETURNING ref`
-  ])
-  if (!inserted || inserted.length === 0) return null
-  return inserted[0].ref
+  try {
+    await client.query('BEGIN')
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['booking:' + room.id + ':' + date])
+    const result = await client.query(
+      `INSERT INTO bookings (ref, room_id, customer_name, phone, date, start_time, hours, people, total, status)
+       SELECT $1, $2, $3, $4, $5::date, $6::time, $7, $8, $9, 'pending'
+       WHERE NOT EXISTS (
+         SELECT 1 FROM bookings b
+         WHERE b.room_id = $2 AND b.date = $5::date AND b.status <> 'cancelled'
+           AND b.start_time < ($6::time + ($7 || ' hours')::interval)
+           AND (b.start_time + (b.hours || ' hours')::interval) > $6::time
+       )
+       RETURNING ref`,
+      [ref, room.id, name, phone, date, start, hours, people, total]
+    )
+    await client.query('COMMIT')
+    return result.rows[0] ? result.rows[0].ref : null
+  } catch (err) {
+    try { await client.query('ROLLBACK') } catch (e) { /* the connection is already gone */ }
+    throw err
+  } finally {
+    client.release()
+  }
 }
 
 export async function getBooking(ref) {

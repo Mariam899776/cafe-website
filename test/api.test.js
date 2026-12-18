@@ -2,7 +2,7 @@
 // that can be wiped) and TEST_ADMIN_PASSWORD to the password that database was seeded with.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { neon } from '@neondatabase/serverless'
+import { Pool } from '@neondatabase/serverless'
 import { start } from './harness.mjs'
 
 const url = process.env.DATABASE_URL
@@ -11,6 +11,7 @@ const skip = url ? false : 'DATABASE_URL is not set'
 
 let base
 let sql
+let running
 let cookie = ''
 const PHONE = '01000000001'
 
@@ -31,9 +32,9 @@ async function call(path, options = {}) {
 
 test.before(async () => {
   if (skip) return
-  sql = neon(url)
-  const started = await start(0)
-  base = started.base
+  sql = new Pool({ connectionString: url, max: 2 })
+  running = await start(0)
+  base = running.base
   await sql.query(`DELETE FROM rate_limits`)
   await sql.query(`DELETE FROM bookings WHERE phone LIKE '010000000%'`)
 })
@@ -41,6 +42,8 @@ test.before(async () => {
 test.after(async () => {
   if (skip) return
   await sql.query(`DELETE FROM bookings WHERE phone LIKE '010000000%'`)
+  await new Promise((resolve) => running.server.close(resolve))
+  if (typeof sql.end === 'function') await sql.end()
 })
 
 test('the public list of spaces comes from the database', { skip }, async () => {

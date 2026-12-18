@@ -7,7 +7,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { neon } from '@neondatabase/serverless'
+import { Pool } from '@neondatabase/serverless'
 import { randomBytes, scrypt as scryptCb } from 'node:crypto'
 import { promisify } from 'node:util'
 
@@ -20,7 +20,8 @@ if (!url) {
   process.exit(1)
 }
 
-const sql = neon(url)
+const pool = new Pool({ connectionString: url, max: 2 })
+const sql = { query: async (text, params) => (await pool.query(text, params)).rows }
 
 const ROOMS = [
   {
