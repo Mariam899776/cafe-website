@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<title>Coffee Corner · Owner</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section id="gate" class="gate">
+  <div class="gate-card">
+    <p class="brand">☕ <b>COFFEE</b> CORNER</p>
+    <h1>Owner sign in</h1>
+    <p class="muted">Bookings, the menu and the opening hours live behind this page.</p>
+    <form id="loginForm" novalidate>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required maxlength="200">
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="primary" type="submit" id="loginButton">Sign in</button>
+    </form>
+    <p class="tiny muted">Sessions last 12 hours. Sign-in attempts are rate limited.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="bar">
+    <p class="brand">☕ <b>COFFEE</b> CORNER <span class="tag">Owner</span></p>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="overview" class="on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+        Overview
+      </button>
+      <button type="button" data-tab="bookings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm12 8v10H5V10h14Z"/></svg>
+        Bookings
+      </button>
+      <button type="button" data-tab="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13a3 3 0 0 1 3 3v15H6a2 2 0 0 1-2-2V3Zm2 2v13h12V6a1 1 0 0 0-1-1H6Zm2 2h8v2H8V7Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
+        Menu
+      </button>
+      <button type="button" data-tab="rooms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v2H3V4Zm1 4h16v10h-2v2h-2v-2H8v2H6v-2H4V8Zm2 2v6h12v-6H6Zm2 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg>
+        Spaces
+      </button>
+      <button type="button" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 4c0-.6-.1-1.2-.2-1.8l2-1.5-2-3.4-2.3 1a8.4 8.4 0 0 0-3-1.8L15 2H9l-.4 2.5a8.4 8.4 0 0 0-3 1.8l-2.4-1-2 3.4 2 1.5A9.6 9.6 0 0 0 3 12c0 .6.1 1.2.2 1.8l-2 1.5 2 3.4 2.4-1a8.4 8.4 0 0 0 3 1.8L9 22h6l.4-2.5a8.4 8.4 0 0 0 3-1.8l2.3 1 2-3.4-2-1.5c.2-.6.3-1.2.3-1.8Z"/></svg>
+        Settings
+      </button>
+    </nav>
+    <button type="button" class="ghost" id="signOut">Sign out</button>
+  </header>
+
+  <main>
+    <section id="panel-overview" class="panel">
+      <h1>Overview</h1>
+      <div class="cards" id="statCards"></div>
+      <div class="split">
+        <div class="box">
+          <h2>Today</h2>
+          <div id="todayList" class="list"></div>
+        </div>
+        <div class="box">
+          <h2>By space</h2>
+          <div id="roomStats" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-bookings" class="panel" hidden>
+      <h1>Bookings</h1>
+      <div class="filters">
+        <label>Status
+          <select id="fStatus">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </label>
+        <label>From <input id="fFrom" type="date"></label>
+        <label>To <input id="fTo" type="date"></label>
+        <label>Search <input id="fSearch" type="search" placeholder="Name, phone or reference" maxlength="60"></label>
+        <button type="button" class="ghost" id="fClear">Clear</button>
+      </div>
+      <p class="error" id="bookingsError" role="alert"></p>
+      <div class="tablewrap">
+        <table id="bookingsTable">
+          <thead><tr>
+            <th>Reference</th><th>Guest</th><th>Phone</th><th>Space</th><th>Date</th>
+            <th>Start</th><th>Hours</th><th>People</th><th>Total</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-menu" class="panel" hidden>
+      <h1>Menu</h1>
+      <p class="muted">Prices here are what the public menu page shows. Every change is saved to the database.</p>
+      <p class="error" id="menuError" role="alert"></p>
+      <div class="tablewrap">
+        <table id="menuTable">
+          <thead><tr>
+            <th>English name</th><th>Arabic name</th><th>Category</th><th>Price</th><th>Photo</th><th>Shown</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="box">
+        <h2>Add an item</h2>
+        <div class="grid-form" id="newItem">
+          <label>English name <input id="niEn" maxlength="60"></label>
+          <label>Arabic name <input id="niAr" maxlength="60"></label>
+          <label>Category
+            <select id="niCat"><option value="hot">Hot</option><option value="cold">Cold</option><option value="sweet">Desserts</option></select>
+          </label>
+          <label>Price <input id="niPrice" type="number" min="0" step="1"></label>
+          <label>Photo
+            <select id="niImg"></select>
+          </label>
+          <button type="button" class="primary" id="niAdd">Add item</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-rooms" class="panel" hidden>
+      <h1>Spaces</h1>
+      <p class="muted">What each booking type costs, how many people it holds, and whether it is on the booking page.</p>
+      <p class="error" id="roomsError" role="alert"></p>
+      <div id="roomCards" class="roomgrid"></div>
+    </section>
+
+    <section id="panel-settings" class="panel" hidden>
+      <h1>Settings</h1>
+      <p class="muted">Opening hours, the address and the number the booking details are sent to.</p>
+      <p class="error" id="settingsError" role="alert"></p>
+      <form id="settingsForm" class="grid-form">
+        <label>Cafe name <input id="sName" maxlength="60"></label>
+        <label>Opens at (hour, 0-23) <input id="sOpen" type="number" min="0" max="23"></label>
+        <label>Closes at (hour, 1-24) <input id="sClose" type="number" min="1" max="24"></label>
+        <label>Address (English) <input id="sAddrEn" maxlength="120"></label>
+        <label>Address (Arabic) <input id="sAddrAr" maxlength="120" dir="rtl"></label>
+        <label>WhatsApp number <input id="sWa" maxlength="20" placeholder="201021314935"></label>
+        <button class="primary" type="submit">Save settings</button>
+      </form>
+      <p class="ok" id="settingsSaved" hidden>Saved.</p>
+    </section>
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,18 +1,27 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><title>Coffee Corner</title></head><body data-t="nav_book">
+<!doctype html><html lang="ar" dir="rtl" data-api="__API_ORIGIN__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' __API_ORIGIN__; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"><meta name="referrer" content="no-referrer"><title>Coffee Corner | Booking</title><link rel="stylesheet" href="style.css"></head><body data-t="nav_book">
 <header class="top"><a class="logo" href="index.html">☕ <b>COFFEE</b> CORNER</a>
 <nav><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="menu.html" data-i18n="nav_menu">المنيو</a><a href="book.html" data-i18n="nav_book" class="on">الحجز</a></nav><button id="lang" type="button" aria-label="Language">EN</button></header>
 <main><section class="wrap"><h2 data-i18n="b_h">احجز روم أو ترابيزة</h2><p class="lead" data-i18n="b_p">واي فاي سريع، شواحن، وهدوء. اختار نوع الحجز وابعت الطلب.</p>
 <ul class="perks"><li data-i18n="p1">📶 واي فاي سريع</li><li data-i18n="p2">🔌 شواحن</li><li data-i18n="p3">🤫 منطقة هادية</li><li data-i18n="p4">🖨️ طباعة</li></ul>
 <div class="rooms" id="rooms"></div>
+<p class="err" id="offline" hidden></p>
 <form id="bookForm" novalidate autocomplete="off">
 <label><span data-i18n="f_name">الاسم</span><input id="name" maxlength="60" required></label>
 <label><span data-i18n="f_phone">رقم الموبايل</span><input id="phone" inputmode="tel" maxlength="15" placeholder="01XXXXXXXXX" required></label>
 <div class="row"><label><span data-i18n="f_date">التاريخ</span><input id="date" type="date" required></label>
-<label><span data-i18n="f_time">وقت البداية</span><input id="time" type="time" min="08:00" max="22:00" value="10:00" required></label></div>
-<div class="row"><label id="hoursL"><span data-i18n="f_hours">عدد الساعات</span><input id="hours" type="number" min="1" max="12" value="2"></label>
-<label><span data-i18n="f_people">عدد الأشخاص</span><input id="people" type="number" min="1" max="8" value="1"></label></div>
-<div class="total"><span data-i18n="total">الإجمالي</span>: <b id="totalv">80</b> <span data-i18n="egp">جنيه</span></div>
+<label id="hoursL"><span data-i18n="f_hours">عدد الساعات</span><input id="hours" type="number" min="1" max="12" value="2"></label></div>
+<div class="row"><label><span data-i18n="f_people">عدد الأشخاص</span><input id="people" type="number" min="1" max="8" value="1"></label>
+<label><span data-i18n="f_start">وقت البداية</span><span class="slotpick" id="slots"><span class="slotnote" data-i18n="f_loading">جاري تحميل المواعيد…</span></span></label></div>
+<div class="total"><span data-i18n="total">الإجمالي</span>: <b id="totalv">0</b> <span data-i18n="egp">جنيه</span></div>
 <p id="err" class="err" role="alert"></p>
-<button class="btn" type="submit" data-i18n="send">ابعت طلب الحجز على واتساب</button>
-<p class="note" data-i18n="note"></p></form></section></main>
-<footer data-i18n="foot"></footer><script src="common.js"></script><script src="book.js"></script></body></html>
+<button class="btn" type="submit" data-i18n="send">أكّد الحجز</button>
+<p class="note" data-i18n="note"></p></form>
+<div class="ticket" id="ticket" hidden>
+  <span class="tick" data-i18n="ok_h">تم الحجز</span>
+  <h3 id="tRef">—</h3>
+  <p id="tLine" class="tline"></p>
+  <p class="note" data-i18n="ok_p"></p>
+  <div class="cta"><a class="btn ghost" id="tWa" href="#" data-i18n="ok_wa">ابعت التفاصيل على واتساب</a><button class="btn" type="button" id="again" data-i18n="ok_again">احجز تاني</button></div>
+</div>
+</section></main>
+<footer data-i18n="foot"></footer><script src="img.js"></script><script src="common.js"></script><script src="book.js"></script></body></html>

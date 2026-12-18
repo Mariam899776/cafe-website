@@ -70,3 +70,15 @@ input:focus,select:focus{outline:2px solid var(--bur2)}
 .perks{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0}.perks li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bk2)}
 footer{position:relative;z-index:1;text-align:center;padding:28px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){nav a{padding:6px 9px;font-size:.85rem}.top{padding:10px}.row{grid-template-columns:1fr}.logo{font-size:1rem}}
+/* time slots on the booking page */
+.slotpick{display:flex;gap:6px;flex-wrap:wrap;background:#120a0d;border:1px solid #4a2a35;border-radius:10px;padding:8px;min-height:44px}
+.slot{border:1px solid var(--bur2);background:transparent;color:var(--cream);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums}
+.slot:hover:not(:disabled){background:var(--bur3)}
+.slot.sel{background:var(--bur2);color:#fff}
+.slot:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.slotnote{color:var(--mut);font-size:.88rem;align-self:center;padding:4px 6px}
+/* the confirmation ticket */
+.ticket{margin-top:22px;max-width:600px;background:linear-gradient(160deg,var(--bg),var(--bk2));border:1px solid var(--bur2);border-radius:20px;padding:22px;box-shadow:0 18px 44px rgba(109,15,38,.45)}
+.ticket .tick{display:inline-block;background:var(--bur);color:#fff;border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:700}
+.ticket h3{font-size:1.9rem;letter-spacing:2px;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.ticket .tline{color:var(--cream);margin:0 0 10px}
