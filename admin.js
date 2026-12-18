@@ -114,17 +114,18 @@ async function loadOverview() {
       el('span', { text: label }), el('b', { text: String(value) }), el('small', { text: note })
     ])));
 
+    const people = (n) => n + (n === 1 ? ' person' : ' people');
     const today = data.today.length
       ? data.today.map((b) => el('div', { class: 'rowline' }, [
         el('span', {}, [el('b', { text: b.start }), ' · ' + b.name + ' · ' + b.room]),
-        el('span', {}, [b.people + ' people · ' + b.hours + 'h · ' + el('span', { class: 'pill ' + b.status, text: b.status })])
+        el('span', {}, [people(b.people) + ' · ' + b.hours + 'h · ', el('span', { class: 'pill ' + b.status, text: b.status })])
       ]))
       : [el('p', { class: 'muted', text: 'No bookings today yet.' })];
     $('todayList').replaceChildren(...today);
 
     $('roomStats').replaceChildren(...data.byRoom.map((room) => el('div', { class: 'rowline' }, [
       el('span', { text: room.name }),
-      el('span', {}, [el('b', { text: String(room.bookings) }), ' bookings · ' + money(room.value)])
+      el('span', {}, [el('b', { text: String(room.bookings) }), (room.bookings === 1 ? ' booking · ' : ' bookings · ') + money(room.value)])
     ])));
   } catch (err) {
     if (err.message !== 'unauthorized') $('statCards').replaceChildren(el('p', { class: 'error', text: err.message }));
