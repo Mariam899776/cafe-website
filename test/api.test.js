@@ -97,6 +97,8 @@ test('the same slot cannot be booked twice', { skip }, async () => {
 })
 
 test('the request is refused when the details are wrong', { skip }, async () => {
+  // Each run starts with a clean counter so the per-connection limit does not fire here.
+  await sql.query(`DELETE FROM rate_limits`)
   const bad = [
     [{ phone: '123' }, 'bad_phone'],
     [{ name: 'A' }, 'bad_name'],
@@ -188,6 +190,7 @@ test('a signed-out session cannot read bookings', { skip }, async () => {
 })
 
 test('public writes are rate limited', { skip }, async () => {
+  await sql.query(`DELETE FROM rate_limits`)
   let sawLimit = false
   for (let i = 0; i < 12; i += 1) {
     const { status } = await call('/api/bookings', {

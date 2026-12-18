@@ -137,8 +137,8 @@ export async function createBooking({ room, name, phone, date, start, hours, peo
 
 export async function getBooking(ref) {
   const rows = await q(
-    `SELECT b.ref, b.customer_name, b.phone, b.date, b.start_time, b.hours, b.people,
-            b.total, b.status, b.note, b.created_at,
+    `SELECT b.ref, b.customer_name, b.phone, to_char(b.date, 'YYYY-MM-DD') AS date,
+            b.start_time, b.hours, b.people, b.total, b.status, b.note, b.created_at,
             r.slug AS room_slug, r.name_en AS room_name_en, r.name_ar AS room_name_ar
      FROM bookings b JOIN rooms r ON r.id = b.room_id
      WHERE b.ref = $1`,
@@ -169,8 +169,8 @@ export async function listBookings({ status, from, to, q: search, limit = 200 })
   params.push(limit)
   const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : ''
   return q(
-    `SELECT b.ref, b.customer_name, b.phone, b.date, b.start_time, b.hours, b.people,
-            b.total, b.status, b.note, b.created_at,
+    `SELECT b.ref, b.customer_name, b.phone, to_char(b.date, 'YYYY-MM-DD') AS date,
+            b.start_time, b.hours, b.people, b.total, b.status, b.note, b.created_at,
             r.slug AS room_slug, r.name_en AS room_name_en, r.name_ar AS room_name_ar
      FROM bookings b JOIN rooms r ON r.id = b.room_id
      ${where}
@@ -217,7 +217,8 @@ export async function stats() {
 
 export async function bookingsToday() {
   return q(
-    `SELECT b.ref, b.customer_name, b.date, b.start_time, b.hours, b.people, b.status,
+    `SELECT b.ref, b.customer_name, to_char(b.date, 'YYYY-MM-DD') AS date,
+            b.start_time, b.hours, b.people, b.status,
             r.name_en AS room_name_en
      FROM bookings b JOIN rooms r ON r.id = b.room_id
      WHERE b.date = (now() AT TIME ZONE 'Africa/Cairo')::date AND b.status <> 'cancelled'
