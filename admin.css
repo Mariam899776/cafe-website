@@ -4,6 +4,9 @@
   --ok:#4f9d69; --warn:#c8952f; --bad:#c8405a;
 }
 *{box-sizing:border-box}
+/* The sign-in card sets display:grid, which would otherwise beat the hidden attribute
+   and leave the card on screen over the dashboard. */
+[hidden]{display:none!important}
 body{margin:0;background:var(--bk);color:var(--cream);font-family:"Segoe UI",system-ui,Tahoma,Arial,sans-serif;line-height:1.55}
 h1{font-size:1.6rem;margin:0 0 18px;letter-spacing:-.3px}
 h2{font-size:1.05rem;margin:0 0 12px;color:var(--cream)}
