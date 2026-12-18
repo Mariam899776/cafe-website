@@ -111,7 +111,7 @@ test('the menu page renders the items the API returns', async () => {
 
 test('the admin page asks for the password and then shows the overview', async () => {
   const { dom, errors } = await load('admin.html', {
-    '/api/admin/session': async () => ({ ok: true, status: 200, headers: { get: () => '' }, json: async () => ({ ok: true, username: 'owner' }) }),
+    '/api/admin/auth': async () => ({ ok: true, status: 200, headers: { get: () => '' }, json: async () => ({ ok: true, username: 'owner' }) }),
     '/api/admin/stats': async () => ({
       ok: true, status: 200, headers: { get: () => '' },
       json: async () => ({
@@ -130,7 +130,7 @@ test('the admin page asks for the password and then shows the overview', async (
 
 test('the admin page stays on the sign-in card without a session', async () => {
   const { dom, errors } = await load('admin.html', {
-    '/api/admin/session': async () => ({ ok: false, status: 401, headers: { get: () => '' }, json: async () => ({ ok: false }) })
+    '/api/admin/auth': async () => ({ ok: false, status: 401, headers: { get: () => '' }, json: async () => ({ ok: false }) })
   })
   const doc = dom.window.document
   assert.equal(errors.length, 0, errors.join('\n'))

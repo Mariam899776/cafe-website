@@ -119,8 +119,8 @@ export async function createBooking({ room, name, phone, date, start, hours, peo
        WHERE NOT EXISTS (
          SELECT 1 FROM bookings b
          WHERE b.room_id = $2 AND b.date = $5::date AND b.status <> 'cancelled'
-           AND b.start_time < ($6::time + ($7 || ' hours')::interval)
-           AND (b.start_time + (b.hours || ' hours')::interval) > $6::time
+           AND b.start_time < ($6::time + make_interval(hours => $7::int))
+           AND (b.start_time + make_interval(hours => b.hours)) > $6::time
        )
        RETURNING ref`,
       [ref, room.id, name, phone, date, start, hours, people, total]

@@ -94,9 +94,9 @@ Owner (all need the session cookie):
 
 | Method | Path | What it does |
 | --- | --- | --- |
-| POST | `/api/admin/login` | sign in |
-| POST | `/api/admin/logout` | sign out and end the session |
-| GET | `/api/admin/session` | is this session still valid |
+| POST | `/api/admin/auth` | sign in |
+| DELETE | `/api/admin/auth` | sign out and end the session |
+| GET | `/api/admin/auth` | is this session still valid |
 | GET | `/api/admin/bookings` | list and filter bookings |
 | PATCH | `/api/admin/bookings?ref=CC-XXXXXX` | set a booking to pending, confirmed or cancelled |
 | DELETE | `/api/admin/bookings?ref=CC-XXXXXX` | remove a booking |

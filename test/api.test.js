@@ -103,7 +103,8 @@ test('the request is refused when the details are wrong', { skip }, async () => 
     [{ date: '2020-01-01' }, 'past_date'],
     [{ date: '2999-01-01' }, 'too_far'],
     [{ start: '07:00' }, 'closed'],
-    [{ people: 99 }, 'too_many_people'],
+    [{ people: 9 }, 'too_many_people'],
+    [{ people: 99 }, 'bad_people'],
     [{ hours: 20 }, 'bad_hours']
   ]
   for (const [patch, expected] of bad) {
@@ -120,7 +121,7 @@ test('the request is refused when the details are wrong', { skip }, async () => 
 })
 
 test('the admin API answers nobody without a session', { skip }, async () => {
-  for (const path of ['/api/admin/bookings', '/api/admin/menu', '/api/admin/rooms', '/api/admin/settings', '/api/admin/stats']) {
+  for (const path of ['/api/admin/bookings', '/api/admin/menu', '/api/admin/rooms', '/api/admin/settings', '/api/admin/stats', '/api/admin/auth']) {
     const { status } = await call(path)
     assert.equal(status, 401, path)
   }
@@ -129,12 +130,12 @@ test('the admin API answers nobody without a session', { skip }, async () => {
 })
 
 test('a wrong password does not sign anyone in', { skip }, async () => {
-  const { status } = await call('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: 'not the password' }) })
+  const { status } = await call('/api/admin/auth', { method: 'POST', body: JSON.stringify({ password: 'not the password' }) })
   assert.equal(status, 401)
 })
 
 test('the right password gives a session cookie that the admin API accepts', { skip }, async () => {
-  const login = await call('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) })
+  const login = await call('/api/admin/auth', { method: 'POST', body: JSON.stringify({ password }) })
   assert.equal(login.status, 200)
   const setCookie = login.headers.get('set-cookie') || ''
   assert.match(setCookie, /cc_admin=/)
@@ -181,7 +182,7 @@ test('the owner can confirm, edit the menu and delete', { skip }, async () => {
 })
 
 test('a signed-out session cannot read bookings', { skip }, async () => {
-  await call('/api/admin/logout', { method: 'POST', headers: { cookie } })
+  await call('/api/admin/auth', { method: 'DELETE', headers: { cookie } })
   const { status } = await call('/api/admin/bookings', { headers: { cookie } })
   assert.equal(status, 401)
 })

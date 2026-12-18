@@ -28,7 +28,7 @@ async function api(path, options) {
   const res = await fetch(path, init);
   let body = null;
   try { body = await res.json(); } catch (e) { body = null; }
-  if (res.status === 401 && !path.endsWith('/login')) {
+  if (res.status === 401 && !path.endsWith('/admin/auth')) {
     showGate();
     throw new Error('unauthorized');
   }
@@ -61,7 +61,7 @@ $('loginForm').addEventListener('submit', async (event) => {
   const button = $('loginButton');
   button.disabled = true;
   try {
-    await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('password').value }) });
+    await api('/api/admin/auth', { method: 'POST', body: JSON.stringify({ password: $('password').value }) });
     $('password').value = '';
     showApp();
   } catch (err) {
@@ -72,7 +72,7 @@ $('loginForm').addEventListener('submit', async (event) => {
 });
 
 $('signOut').addEventListener('click', async () => {
-  try { await api('/api/admin/logout', { method: 'POST' }); } catch (e) { /* leaving anyway */ }
+  try { await api('/api/admin/auth', { method: 'DELETE' }); } catch (e) { /* leaving anyway */ }
   showGate();
 });
 
@@ -427,7 +427,7 @@ $('settingsForm').addEventListener('submit', async (event) => {
 
 (async function boot() {
   try {
-    await api('/api/admin/session');
+    await api('/api/admin/auth');
     showApp();
   } catch (err) {
     showGate();
